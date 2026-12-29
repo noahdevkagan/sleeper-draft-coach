@@ -72,3 +72,34 @@ Data: Sleeper weekly stats 2023-25, Sleeper preseason ADP, ESPN closing spread a
 - **Role rule kept.** All 13 of Mak's drops tested: "2+ starts" would have freed Allgeier (1 projected start, then 22.0 ppg).
 - **DEF.** Weekly 2+ stream rule never fired Weeks 2-7 (same 38.0 pts as holding).
 - **Trades.** Retired Nov 2: Mahomes has near-zero trade value; the only fair deal found was small.
+
+## v11.2 (skill v14.4, Dec 14 2026): rules after the third-party audit
+
+Evidence base: 2024-2026 only (2023 was a two-QB league and is excluded), game week taken from the transaction timestamp. Draft rules also checked on 2020-2022 ADP seasons the rules were not built on. This section overrides the FAAB and hold rules above.
+
+### Season Coach
+| Tag | Trigger | Evidence |
+|---|---|---|
+| RB 12+ | Free RB projected 12+ this week | +8.8 started points per add (36 adds); free adds Thursday to Sunday +16.0 (15 adds); won 19 of 25 first starts against the bench alternative |
+| STASH | Unowned RB with 10+ carries plus targets last game | 15% reach a 10-point projection within two weeks, against 6.5% at 5-9. One bench slot only |
+| LOST BID | A player you bid on and lost who is free again | 2025 Week 8: Woody Marks, free until Thursday, was a 5.8-point swing and the No. 2 seed |
+| Housekeeping | IR player who is no longer IR-eligible, empty starting slot, starter who is out | Shown first in DO THIS WEEK until fixed |
+
+Bids: $0-2 for bench upside or a fill-in. A player who starts two or more weeks is priced at the contested median ($15 in Weeks 2-6, $10 later; runner-up medians were $5 and $2) and never above $20. In the playoffs the budget expires, so the cap lifts. By bid size, started points per add were $0 +0.7, $1-5 +2.5, $6-15 +1.0, $16+ +1.5.
+
+Also shown: your add count against the league average (2024-26: 90 adds against 54 for a rival, 55% never started), and a late-week reminder to rescan free RBs after practice news.
+
+Removed: the $18-20 bid-to-win idea, any fixed hold period, and any hard ban on WR adds.
+
+### Draft mode
+- QB: the top three QBs by Vegas points are eligible from round 3 (in place of a WR, not a lead RB). Every other QB is eligible from round 6. The old "no QB until round 12" gate is gone: on 2020-2022, round 3-5 QBs returned 55 against 32 for round 3-5 WRs, and round 12+ QBs returned 2.6.
+- Round 10+: with three WRs rostered the tip is backs with a real role or a receiving TE.
+- Not changed: the player data, tiers and weights. Those refresh in August.
+
+## v11.3 (skill v14.5, Dec 15 2026): second TE
+
+This league starts three FLEX, so a TE competes with backs and receivers for those slots. In 2024-2026, 5, 10 and 7 tight ends a season scored at or above FLEX replacement, and 3 to 5 of them each year were drafted after pick 88 or not drafted. Late TEs (round 10+) with 11+ prior points a game averaged 16.6 in value (4 of 11 hit), against 14.6 for late RBs and 6.4 for late WRs.
+
+- Draft mode: a second TE is eligible from round 10 when he scored 11+ a game the year before. The "never a 2nd TE" block is removed.
+- Season mode already counts a TE toward FLEX when it prices an add.
+- Caution: across the league a TE started in FLEX averaged 0.65 below FLEX replacement (58 starts). It pays only with a TE who clears the bar, not as a default.
