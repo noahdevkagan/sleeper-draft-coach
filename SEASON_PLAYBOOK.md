@@ -103,3 +103,31 @@ This league starts three FLEX, so a TE competes with backs and receivers for tho
 - Draft mode: a second TE is eligible from round 10 when he scored 11+ a game the year before. The "never a 2nd TE" block is removed.
 - Season mode already counts a TE toward FLEX when it prices an add.
 - Caution: across the league a TE started in FLEX averaged 0.65 below FLEX replacement (58 starts). It pays only with a TE who clears the bar, not as a default.
+
+## v11.4 (skill v14.8, Dec 29 2026 season review)
+
+Source: six seasons of weekly data and seven ADP seasons. Each signal was found on one set of seasons and checked on a second.
+
+Draft
+- Round 10+ with three WRs rostered: WRs are hidden (your favorites still show) and a back within 16 picks of his ADP ranks first. Late WRs returned 6.8 then 6.5 in value and zero 78% of the time; late RBs 12.6 then 14.5; RBs in rounds 10-11, 21.0 then 26.8 (n39).
+- Rounds 10-11: a second TE (11+ a game last year) ranks behind that back. The filter returned 0.0 on 4 cases, then 25.9 on 9.
+- v11.4.1 (Mak, Dec 29): from round 12 the second TE ranks level with the next back. A second TE is not a dealbreaker: his free Kittle add returned 75 in 2026 and his TE FLEX starts ran 4.3 a start above replacement.
+- Three tiebreak tables, empty until the August refresh: WR_AGE (ages 23.5-26 up, 29-31 down), SOPH_TE (second-year TEs down), SURGE_WR (late-season surge WRs down in round 7+). Empty tables change nothing.
+- 2026 replay: at pick 82 this ranks Chuba Hubbard first (he finished as the most valuable pick in the draft). By ADP, pick 95 is J.K. Dobbins (0), pick 98 is Jake Ferguson (0) and pick 114 is Kyle Monangai (13).
+
+Season
+- BACKUP tag (yellow): a drafted lead back (ADP 72 or better) is Questionable, Doubtful or Out and his next man on the depth chart is unowned. Bid $1-3 on Tuesday, bye weeks included. Sean Tucker went for $1 two days before Bucky Irving was ruled out, then scored 21.3 and 21.9.
+- A WR add from Week 5 needs a start in your lineup through Week 17; otherwise it drops to WATCH. Six of eight such adds in 2026 returned nothing and took $35.
+- Defense to-do shows "$0-1" through Week 14. $1 would have won 7 of the 8 defense claims of 2026 ($40 spent).
+- No defense to-do in a week with no game (playoff bye). Fixes the Week 15 bug.
+- Among free backs with 10+ touches, the one with the most touches is marked. In 2026, 11 of 15 such picks averaged 10+ afterward against 26% of all of them. One season, not checked elsewhere.
+
+Not changed: no age rule for running backs, no rule for rounds 6-9, no blending of recent results into projections. All three were tested and did not hold.
+
+## v11.4.2 (Dec 29 2026, after validation on 2020-2026 ADP seasons and the 2024-2026 league seasons)
+
+- Late rounds are backs first again in every round from 10. Simulated from all 8 slots over 7 seasons, value per late pick: backs only 13.6, next player by ADP 11.8, receivers 7.5. In the real league drafts of 2024-2026, round 10+ backs returned 18.7 (n41), tight ends 16.6 (n19), receivers 8.0 (n44).
+- The v11.4.1 change (second TE level from round 12) is removed: all 12 such picks in the simulation returned zero.
+- The "most touches" stash marker is removed: 73% in 2026, 25% in 2024, 19% in 2025.
+- Kept after validation: BACKUP tag (the next man was a free agent on Tuesday in 20 of 31 cases over three seasons and averaged 14.2 the next game), WR-needs-a-start (league-wide WR adds from Week 5 returned -0.6 a add against +2.3 for backs and +3.1 for tight ends; WR dollars $568 for -83), defense bids at $0-1 (76% of defense claims above $1 had no rival bid of $1 or more).
+- Honest size: in full-draft simulations the whole draft rule set beat plain ADP by 5 points of value a team (about 1%) and was ahead in 2 of 7 seasons. The draft gain is in not taking late receivers, about 6 a pick.
