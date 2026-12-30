@@ -330,14 +330,14 @@ function render(){
     el.addEventListener("mousedown",e=>{if(!e.target.closest("#mkc-drag"))return;drag=true;dx=e.clientX-el.offsetLeft;dy=e.clientY-el.offsetTop;e.preventDefault();});
     document.addEventListener("mousemove",e=>{if(!drag)return;el.style.left=(e.clientX-dx)+"px";el.style.top=(e.clientY-dy)+"px";el.style.right="auto";});
     document.addEventListener("mouseup",()=>drag=false);}
-  if(state.collapsed){el.innerHTML='<div id="mkc-head" style="padding:10px 12px;font-weight:800;cursor:pointer;background:#151B28;letter-spacing:.5px">DRAFT COACH <span style="color:#5A6478;font-size:9px;font-weight:600">v11.0</span> <span style="color:#2FE08A">&#9654;</span></div>';
+  if(state.collapsed){el.innerHTML='<div id="mkc-head" style="padding:10px 12px;font-weight:800;cursor:pointer;background:#151B28;letter-spacing:.5px">DRAFT COACH <span style="color:#5A6478;font-size:9px;font-weight:600">v11.5.0</span> <span style="color:#2FE08A">&#9654;</span></div>';
     document.getElementById("mkc-head").onclick=()=>{state.collapsed=false;render();};return;}
   const c=coach();
   try{maybeAssist(c);}catch(e){}
   const slotOpts=Array.from({length:state.teams},(_,i)=>i+1).map(s=>'<option value="'+s+'"'+(s===state.slot?' selected':'')+'>'+s+'</option>').join("");
   const tags=p=>{let t="";const lastNm=(p.name||"").trim().split(" ").pop().toLowerCase();const confirmed=state.platform==="espn"&&state.espnAvail&&[...state.espnAvail].some(n=>n.includes(lastNm));if(p.lag&&!confirmed)t+='<span style="background:#FF5C6A;color:#0C1018;font-size:9px;font-weight:800;border-radius:3px;padding:0 4px;margin-left:5px">VERIFY ON BOARD</span>';if(BOOM.has(p.name))t+='<span style="color:#2FE08A;font-size:10px;margin-left:4px" title="40%+ league-winning weeks in 2025">&#9889;</span>';if(p.stack)t+='<span style="background:#FFC247;color:#0C1018;font-size:9px;font-weight:800;border-radius:3px;padding:0 4px;margin-left:5px">STACK</span>';if(p.urgent)t+='<span style="background:#2FE08A;color:#0C1018;font-size:9px;font-weight:800;border-radius:3px;padding:0 4px;margin-left:5px">NOW OR NEVER</span>';if(VETRISK.has(p.name))t+='<span style="color:#FFC247;border:1px solid #FFC247;font-size:9px;font-weight:800;border-radius:3px;padding:0 4px;margin-left:5px">VET</span>';return t;};
   el.innerHTML=
-  '<div id="mkc-drag" style="padding:10px 12px;font-weight:800;background:#151B28;display:flex;justify-content:space-between;align-items:center;letter-spacing:.5px;cursor:move;white-space:nowrap;gap:8px" title="Drag to move"><span id="mkc-head" style="cursor:pointer">DRAFT COACH <span style="color:#2FE08A">LIVE</span> <span style="color:#5A6478;font-size:9px;font-weight:600">v11.0</span></span><span><span id="mkc-exp" style="cursor:pointer;color:#5BA8FF;font-size:12px;font-weight:800;margin-right:8px" title="Download draft log as a .json file">'+(state.expMsg||"&#8681;")+'</span><span id="mkc-sync" style="cursor:pointer;color:#5BA8FF;font-size:11px;margin-right:10px">&#8635; SYNC</span><span style="color:#FFC247;font-size:13px;white-space:nowrap">R'+c.round+'&middot;PK'+c.pickNum+'</span></span></div>'+
+  '<div id="mkc-drag" style="padding:10px 12px;font-weight:800;background:#151B28;display:flex;justify-content:space-between;align-items:center;letter-spacing:.5px;cursor:move;white-space:nowrap;gap:8px" title="Drag to move"><span id="mkc-head" style="cursor:pointer">DRAFT COACH <span style="color:#2FE08A">LIVE</span> <span style="color:#5A6478;font-size:9px;font-weight:600">v11.5.0</span></span><span><span id="mkc-exp" style="cursor:pointer;color:#5BA8FF;font-size:12px;font-weight:800;margin-right:8px" title="Download draft log as a .json file">'+(state.expMsg||"&#8681;")+'</span><span id="mkc-sync" style="cursor:pointer;color:#5BA8FF;font-size:11px;margin-right:10px">&#8635; SYNC</span><span style="color:#FFC247;font-size:13px;white-space:nowrap">R'+c.round+'&middot;PK'+c.pickNum+'</span></span></div>'+
   '<div style="padding:8px 12px;border-bottom:1px solid #1B2333;color:#8A94A8;display:flex;gap:8px;align-items:center;flex-wrap:wrap">My slot'+(state.auto&&!state.slotLocked?' <b style="color:#2FE08A;font-size:9px">AUTO</b>':'')+' <select id="mkc-slot" style="background:#1E2636;color:#E8EDF5;border:1px solid #2A3447;border-radius:5px;padding:2px 5px">'+slotOpts+'</select><span>next: <b style="color:#E8EDF5">#'+c.np+'</b> then <b style="color:#E8EDF5">#'+c.npa+'</b></span>'+(state.err?'<span style="color:#FF5C6A">'+esc(state.err)+'</span>':'')+'</div>'+
   '<div style="padding:6px 12px;border-bottom:1px solid #1B2333;display:flex;align-items:center;gap:8px;font-size:11px;flex-wrap:wrap">'+'<span id="mkc-assist" style="cursor:pointer;padding:2px 8px;border-radius:10px;font-weight:800;'+(state.assist?"background:#2FE08A;color:#0C1018":"background:#1B2333;color:#8A94A8")+'">AUTOPICK '+(state.assist?"ON":"OFF")+'</span>'+(state.pending?'<span style="color:#FFC247;font-weight:800">drafting '+esc(state.pending.name)+' in '+state.pendingT+'s</span><span id="mkc-cancel" style="cursor:pointer;background:#FF5C6A;color:#0C1018;padding:2px 8px;border-radius:10px;font-weight:800">CANCEL</span>':'<span style="color:#8A94A8">all rounds</span>')+(state.assistErr?'<span style="color:#FF5C6A">'+state.assistErr+'</span>':'')+(state.pickMsg?'<span style="color:#2FE08A">'+esc(state.pickMsg)+'</span>':'')+'</div>'+'<div style="padding:10px 12px;border-bottom:1px solid #1B2333">'+((c.top[0]&&c.top[0].urgent)?'<div style="background:#173B2A;border:1px solid #2FE08A;border-radius:6px;padding:5px 8px;margin-bottom:7px;color:#2FE08A;font-weight:800;font-size:12px">&#9888; TAKE '+esc(c.top[0].name).toUpperCase()+' NOW</div>':'')+'<div style="color:#2FE08A;font-weight:800;font-size:11px;letter-spacing:1px;margin-bottom:6px">COACH SAYS &mdash; TOP 3 NOW</div>'+
   c.top.map((p,i)=>'<div style="display:flex;align-items:center;gap:7px;padding:4px 0"><span style="color:#FFC247;font-weight:800;width:14px">'+(i+1)+'</span><span style="color:'+POSC[p.pos]+';font-weight:800;font-size:10px;width:24px">'+p.pos+'</span><span style="flex:1">'+esc(p.name)+tags(p)+'</span>'+(typeof p.m==="number"&&p.m>0&&p.pts>0?'<span title="Points gained vs best '+p.pos+' likely there at your next pick" style="color:'+(p.m>=20?"#2FE08A":"#8A94A8")+';font-weight:700;font-size:11px">+'+Math.max(0,p.m)+'</span>':'')+'</div>').join("")+'</div>'+
@@ -465,7 +465,8 @@ const RULES={BID_CAP_PRE_W8:999,RESERVE:35,RESERVE_UNTIL:10,HOLD_WKS:0,DRAFT_EVA
   // v11.0 (skill v13.4, Nov 2026): championship weighting + FAAB plan + free-agent flag. Evidence in SEASON_PLAYBOOK.md.
   PO_W:8,              // a Week 15-17 point is worth ~8x a Week 9-14 point for title odds (sim 6.3x-12.7x, median 8.8x)
   DPP:0.08,            // FAAB $ per weighted point (0.20 x 12/30: a flat weekly gain keeps its old price)
-  PLAN_REG_THRU:11,PLAN_REG_CAP:15,PLAN_RESERVE:50,PLAN_PO_FROM:12,PLAN_PO_CAP:35,PLAN_ALL_FROM:15,
+  PLAN_FROM:9,PLAN_REG_THRU:11,PLAN_REG_CAP:15,PLAN_RESERVE:40,   // v11.5: reserve 50 -> 40, held FOR RB and TE role changes (skill v14.8); the $15 cap starts in Week 9, not Week 1
+  PLAN_PO_FROM:12,PLAN_PO_CAP:35,PLAN_ALL_FROM:15,
   FREE_PROJ:12,FREE_OPP:10,FREE_SHARE:0.60,   // free-add triggers: proj 12+ (5 of 7 hit 12+ ppg) or 10+ touches on 60%+ snaps
   HZ_END:17,DEF_EDGE_PTS:2.0,
   // v11.2 (skill v14.4, Dec 2026, after third-party audit on 2024-26 one-QB seasons). Evidence in SEASON_PLAYBOOK.md.
@@ -477,7 +478,11 @@ const RULES={BID_CAP_PRE_W8:999,RESERVE:35,RESERVE_UNTIL:10,HOLD_WKS:0,DRAFT_EVA
   // v11.4 (skill v14.8, Dec 29 2026 season review). Evidence in SEASON_PLAYBOOK.md.
   CUFF_ADP:72,CUFF_BID:1,CUFF_MAX:3,   // Tuesday backup claim: a drafted lead back is hurt, his next man is unowned. Tucker went for $1 two days before Irving was ruled out.
   WR_START_WK:5,       // WR adds from Week 5 need a start: 6 of 8 in 2026 returned nothing and took $35
-  DEF_BID_CAP:1,DEF_CAP_THRU:14};   // $1 would have won 7 of his 8 defense claims in 2026 ($40 spent)        // above $20 only for a named multiweek upgrade or elimination risk
+  DEF_BID_CAP:1,DEF_CAP_THRU:17,   // v11.5: through the playoffs. 17 of 19 Week 15-17 defense claims in 2024-26 had no second bid of $1 or more; he paid $15 for TB and BUF unopposed.
+  // v11.5 (skill v15.0/v15.1). Evidence in SEASON_PLAYBOOK.md.
+  CUFF_Q_BID:0,CUFF_Q_MAX:1,           // Questionable or an early exit alone: $0-1. Claiming on a snap drop alone cost points in 2 of 3 replayed seasons.
+  EARLY_FROM:2,EARLY_THRU:4,EARLY_TGT1:10,EARLY_TGT:7,EARLY_SNAP:0.75,EARLY_MAX:1,   // early receiver flag (the Golden rule), PROPOSED: 9 of 36 reached starter level
+  FB_EDGE:1.0,FB_MAX:2};               // backup claims: up to 2, each worth 1+ to this week's lineup with the same drop   // $1 would have won 7 of his 8 defense claims in 2026 ($40 spent)        // above $20 only for a named multiweek upgrade or elimination risk
 const S={week:0,budget:100,used:0,myRoster:null,rosters:[],users:{},names:{},drafted:new Set(),addedWk:{},league:null,err:"",collapsed:false,proj:{},logs:{},wire:[],allWire:[],benchFloor:null,eroding:new Set(),holeOverride:null,vegas:{},vegasOK:false,vegasRatio:1,matchup:null,dropFlags:[]};
 function leagueId(){const m=location.pathname.match(/\/leagues\/(\d+)/);return m?m[1]:null;}
 async function jf(u){return (await fetch(u)).json();}
@@ -521,6 +526,7 @@ async function defScan(){
     const yr=(S.league&&S.league.season)||new Date().getFullYear();
     const sb=await bgGet("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates="+yr+"&seasontype=2&week="+S.week);
     const im=espnImplied(sb||{});
+    S.kick={};((sb&&sb.events)||[]).forEach(e=>{const c=e.competitions&&e.competitions[0];((c&&c.competitors)||[]).forEach(x=>{const a=x.team.abbreviation;S.kick[a==="WSH"?"WAS":a]=Date.parse(e.date);});});
     const owned=new Set();(S.rosters||[]).forEach(r=>(r.players||[]).forEach(p=>owned.add(p)));
     const my=((S.myRoster&&S.myRoster.players)||[]).find(p=>(S.names[p]||{}).pos==="DEF")||null;
     const g=my?im[my]:null;
@@ -536,12 +542,34 @@ async function defScan(){
     S.kd={my,g,myExp,best:avail[0]||null,verdict,kMode:kModeOf(S.league&&S.league.scoring_settings),ok:Object.keys(im).length>0,mySl:my?sp(my):null,bestSl:avail[0]?sp(avail[0].t):null};
   }catch(e){}
 }
-function faabLine(po){
-  // v11.0 season FAAB plan. Wk 9-11: $15 total and keep $50. Wk 12-14: up to $35 for a player who starts for you in Wk 15-17, others keep $50. Wk 15+: all of it.
+// v11.5 SLOT ORDER: same players, better slots. Among starters at one position, the latest kickoff belongs in FLEX, so a late
+// scratch can be covered by any RB, WR or TE. Pure function: swaps only same-position pairs that have not kicked off.
+function slotFix(starters,slots,posAt,kickAt,now){
+  const st=(starters||[]).slice(),moves=[];const open=i=>{const k=st[i]&&st[i]!=="0"?kickAt(st[i]):null;return k!=null&&k>now?k:null;};
+  ["RB","WR","TE"].forEach(ps=>{for(let guard=0;guard<6;guard++){
+    let d=-1,f=-1;st.forEach((p,i)=>{const k=open(i);if(k==null||posAt(p)!==ps)return;
+      if(slots[i]===ps&&(d<0||k>open(d)))d=i;if(slots[i]==="FLEX"&&(f<0||k<open(f)))f=i;});
+    if(d<0||f<0||open(d)<=open(f))break;
+    moves.push({pos:ps,toFlex:st[d],toSlot:st[f]});const t=st[d];st[d]=st[f];st[f]=t;}});
+  return {starters:st,moves};}
+function slotMoves(){const my=S.myRoster,rp=S.league&&S.league.roster_positions;if(!my||!rp||!S.kick)return [];
+  return slotFix(my.starters,rp.filter(x=>x!=="BN"&&x!=="IR"),posOf,p=>S.kick[(S.names[p]||{}).team]||null,Date.now()).moves;}
+// v11.5 BACKUP CLAIMS: Sleeper cancels a claim whose drop is already gone, so ranked claims that share one drop act as "if I lose, take the next one".
+function fallbacksFor(r,rows){
+  const flex=p=>p==="RB"||p==="WR"||p==="TE";const mine=(S.myRoster&&S.myRoster.players)||[];const base=lineupPts(mine);const after=mine.filter(p=>p!==r.dropPid);
+  const roleDrop=!!(r.dropPid&&S.role&&S.role.has(r.dropPid)),dropPos=r.dropPid?posOf(r.dropPid):null;   // role rule: a player with a role is only dropped for his own position
+  return rows.filter(x=>x.pid!==r.pid&&!(roleDrop&&x.pos!==dropPos)&&(x.pos===r.pos||(flex(x.pos)&&flex(r.pos)))&&!((S.proj[x.pid]||{}).locked))
+    .map(x=>({pid:x.pid,n:x.n,pos:x.pos,gain:lineupPts(after,{pos:x.pos,pts:x.pts*injMult(x.inj)})-base,net:rosValue(x.pid,r.dropPid).net}))
+    .filter(x=>x.gain>=RULES.FB_EDGE&&x.net>0).sort((a,b)=>b.gain-a.gain).slice(0,RULES.FB_MAX);}
+function faabLine(po,role){
+  // v11.5 season FAAB plan. Wk 1-8: keep $40. Wk 9-11: $15 total and keep $40. Wk 12-14: up to $35 for a player who starts for you in Wk 15-17, others keep $40. Wk 15+: all of it.
+  // role = an RB or TE who starts 2+ weeks for you: the reserve exists for him, so it does not block him.
   const left=S.budget-S.used;const wk=S.week||1;const rid=S.myRoster&&S.myRoster.roster_id;
   const spent9=(S.bids||[]).filter(b=>b.rid===rid&&b.w>=9).reduce((a,b)=>a+(b.bid||0),0);
   let cap,label;
   if(wk>=RULES.PLAN_ALL_FROM){cap=left;label="playoffs: spend what it takes";}
+  else if(role){cap=Math.min(RULES.PLAN_PO_CAP,left);label="RB/TE role change: up to $"+RULES.PLAN_PO_CAP;}
+  else if(wk<RULES.PLAN_FROM){cap=Math.max(0,left-RULES.PLAN_RESERVE);label="keep $"+RULES.PLAN_RESERVE+" for RB and TE role changes";}
   else if(wk<RULES.PLAN_PO_FROM){cap=Math.max(0,Math.min(RULES.PLAN_REG_CAP-spent9,left-RULES.PLAN_RESERVE));label="wk 9-11 cap $"+RULES.PLAN_REG_CAP+" total ($"+spent9+" used), keep $"+RULES.PLAN_RESERVE;}
   else if(po){cap=Math.min(RULES.PLAN_PO_CAP,left);label="playoff starter: up to $"+RULES.PLAN_PO_CAP;}
   else{cap=Math.max(0,left-RULES.PLAN_RESERVE);label="keep $"+RULES.PLAN_RESERVE+" for playoff starters";}
@@ -745,7 +773,8 @@ async function waiverScan(lid){
       (S.droppable||[]).forEach(d=>{const dp=S.proj[d];if(dp&&dp.locked)return;
         if(S.role&&S.role.has(d)&&posOf(d)!==o.pos)return;   // v11.0: never drop a player with a role for another position
         const g=lineupPts(myPids.filter(p=>p!==d),{pos:o.pos,pts:val})-base;
-        const tie=Math.abs(g-gain)<0.01&&dp&&dropPts!=null&&dp.pts<dropPts;
+        const rl=x=>S.role&&S.role.has(x)?1:0;   // v11.5: on a tie, drop the player with no role first, then the lower projection
+        const tie=Math.abs(g-gain)<0.01&&dp&&dropPts!=null&&(rl(d)<rl(dropPid)||(rl(d)===rl(dropPid)&&dp.pts<dropPts));
         if(g>gain+0.01||tie){gain=g;dropName=dp?dp.n:"";dropPts=dp?dp.pts:null;dropPid=d;}});
     }
     let gainFree=null;   // what the move would be worth once your hold rules lift
@@ -814,7 +843,7 @@ async function waiverScan(lid){
   // v11.2 bid policy (skill v14.4). 2024-26: $0 adds +0.7, $1-5 +2.5, $6-15 +1.0, $16+ +1.5 started pts per add; paying more did not buy more.
   // Bench upside = $0-2. A player who starts 2+ weeks = contested median ($15 wk 2-6, $10 later), never above $20. Playoffs: budget expires, reprice.
   rows.forEach(r=>{if(!(r.v==="CLAIM"||r.v==="LEAD"||r.v==="UPSIDE"||r.v==="RB12"||r.v==="STASH"))return;
-    const rv=rosValue(r.pid,r.dropPid);r.ros=rv;const F=faabLine(rv.po>0);const left=F.left;
+    const rv=rosValue(r.pid,r.dropPid);r.ros=rv;const F=faabLine(rv.po>0,(r.pos==="RB"||r.pos==="TE")&&rv.starts>=2);const left=F.left;
     r.why+=" | thru wk17 "+(rv.net>=0?"+":"")+rv.net.toFixed(1)+", starts "+rv.starts+" wk"+(rv.starts===1?"":"s");
     if(r.v==="CLAIM"&&rv.net<=0){r.v=r.rb12?"RB12":"NO";r.why+=" | helps this week, costs you later";r.free=false;if(r.v==="NO"){r.bid=null;return;}}
     if(r.pos==="WR"&&S.week>=RULES.WR_START_WK&&rv.starts<1&&(r.v==="UPSIDE"||r.v==="LEAD"||r.v==="STASH")){r.v="WATCH";r.bid=null;r.bmax=null;r.why+=" | WR after wk "+RULES.WR_START_WK+": no start in your lineup, no add";return;}
@@ -824,22 +853,35 @@ async function waiverScan(lid){
       r.bid=Math.max(spec,Math.min(a,F.cap,left));r.bmax=Math.max(r.bid,Math.min(RULES.BID_HARD,left));r.why+=" | starter: contested median $"+a;}
     else{r.bid=spec;r.bmax=spec;r.why+=" | bench or fill-in: $0-"+RULES.BID_SPEC;}
     if(r.free){r.bid=Math.min(1,r.bid);r.bmax=1;r.why+=" | FREE ADD";}});
-  // v11.4 CUFF: a drafted lead back carries any injury tag and his next man on the depth chart is unowned. Claim Tuesday for $1-3, bye weeks too.
+  // v11.4 CUFF: a drafted lead back carries any injury tag and his next man on the depth chart is unowned. Out or Doubtful: $1-3 on Tuesday. Questionable: $0-1. Bye weeks too.
   try{const leadHurt={};for(const pid in S.names){const q=S.names[pid];if(q.team&&q.pos==="RB"&&(q.inj==="Questionable"||q.inj==="Doubtful"||q.inj==="Out")&&adp[pid]!=null&&adp[pid]<=RULES.CUFF_ADP)leadHurt[q.team]={n:q.n,inj:q.inj,adp:adp[pid]};}   // IR and PUP are old news: LEAD and RB 12+ cover those
     for(const team in leadHurt){const L=leadHurt[team];let best=null;
       for(const pid in S.names){const q=S.names[pid];if(q.team!==team||q.pos!=="RB"||owned.has(pid)||q.n===L.n)continue;if(q.inj==="IR"||q.inj==="Out"||q.inj==="PUP"||q.inj==="Sus")continue;
         if(q.dco==null)continue;if(!best||q.dco<best.q.dco)best={pid,q};}
-      if(!best)continue;const F=faabLine();const bid=Math.min(RULES.CUFF_BID,F.left),bmax=Math.min(RULES.CUFF_MAX,F.left);
-      const why="next man behind "+L.n+" ("+L.inj+") | claim before he is ruled out | bench spot only if it holds a non-starter";
+      if(!best)continue;const F=faabLine();const sits=L.inj==="Out"||L.inj==="Doubtful";const bid=Math.min(sits?RULES.CUFF_BID:RULES.CUFF_Q_BID,F.left),bmax=Math.min(sits?RULES.CUFF_MAX:RULES.CUFF_Q_MAX,F.left);   // v11.5 (skill v15.0)
+      const why="next man behind "+L.n+" ("+L.inj+") | "+(sits?"lead back is expected to sit":"$0-1 until he is ruled out")+" | bench spot only if it holds a non-starter";
       let r=rows.find(x=>x.pid===best.pid);
       if(r){if(r.v==="CLAIM"||r.v==="RB12"||r.v==="LEAD")continue;r.v="CUFF";r.why=why;r.bid=bid;r.bmax=bmax;r.free=false;r.leadAdp=L.adp;}
       else{const o=S.proj[best.pid]||{};rows.push({pid:best.pid,dropPid:null,free:false,rb12:false,n:best.q.n,pos:"RB",pts:o.pts||0,inj:best.q.inj||"",v:"CUFF",leadAdp:L.adp,why,gain:0,src:o.src,bid,bmax,irNote:"",opp:0,share:null,lastPts:null,next:nextP[best.pid]!=null?nextP[best.pid]:null});}}
   }catch(e){}
+  // v11.5 EARLY (skill v15.0, PROPOSED): a free WR with 10+ targets on 75%+ snaps in Week 1, or 7+ a game on 75%+ through two or more games. Weeks 2-4 only, $0-1, into a bench spot with no role.
+  try{if(wk>=RULES.EARLY_FROM&&wk<=RULES.EARLY_THRU){
+    const all={};for(let w=1;w<wk;w++){const d=await jf("https://api.sleeper.com/stats/nfl/"+yr+"/"+w+"?season_type=regular&position%5B%5D=WR");
+      (d||[]).forEach(x=>{const s=x.stats||{};if(!s.off_snp||!s.tm_off_snp)return;(all[x.player_id]=all[x.player_id]||[]).push({t:s.rec_tgt||0,sh:s.off_snp/s.tm_off_snp});});}
+    const dead=(S.droppable||[]).filter(p=>!(S.role&&S.role.has(p))&&!((S.proj[p]||{}).locked)).sort((a,b)=>S.proj[a].pts-S.proj[b].pts)[0];
+    if(S.openSpot||dead)rows.forEach(r=>{if(r.pos!=="WR"||r.v==="CLAIM"||r.v==="LEAD")return;const g=all[r.pid]||[];if(!g.length)return;
+      const t=g.reduce((a,x)=>a+x.t,0)/g.length,sh=g.reduce((a,x)=>a+x.sh,0)/g.length;
+      if(sh<RULES.EARLY_SNAP||t<(g.length===1?RULES.EARLY_TGT1:RULES.EARLY_TGT)||(g.length===1&&wk>2))return;
+      r.v="EARLY";r.bid=0;r.bmax=Math.min(RULES.EARLY_MAX,faabLine().left);r.free=false;r.dropPid=S.openSpot?null:dead;
+      r.why=t.toFixed(1)+" targets a game on "+Math.round(100*sh)+"% snaps | "+(S.openSpot?"open spot":"drop "+S.proj[dead].n)+" | 3 in 4 miss: never pay up";});}
+  }catch(e){}
+  // v11.5: ranked backup claims for the moves that go on the card
+  rows.forEach(r=>{r.fb=null;if((r.v==="CLAIM"||r.v==="RB12"||r.v==="LEAD")&&!r.free&&r.bid!=null&&S.myRoster)r.fb=fallbacksFor(r,rows);});
   // v11.4.2: the 'most touches' stash marker was dropped. It held in 2026 (73%) and failed in 2024 (25%) and 2025 (19%); all stash triggers reach 10+ a game 24% of the time.
-  const ORD={CLAIM:0,RB12:1,LEAD:2,CUFF:2.5,UPSIDE:3,STASH:4,LOST:5,WATCH:6,NO:7};
+  const ORD={CLAIM:0,RB12:1,LEAD:2,CUFF:2.5,EARLY:2.7,UPSIDE:3,STASH:4,LOST:5,WATCH:6,NO:7};
   rows.sort((a,b)=>(ORD[a.v]-ORD[b.v])||((a.v==="CUFF"&&b.v==="CUFF")?((a.leadAdp||999)-(b.leadAdp||999)):0)||((b.gain||0)-(a.gain||0))||((a.v==="UPSIDE"||a.v==="STASH")?(b.opp-a.opp):0)||b.pts-a.pts);
   // board: every CLAIM, then up to 3 UPSIDE, then WATCH/NO to fill 7 rows
-  const cl=rows.filter(r=>r.v==="CLAIM").concat(rows.filter(r=>r.v==="RB12").slice(0,3),rows.filter(r=>r.v==="LEAD").slice(0,3),rows.filter(r=>r.v==="CUFF").slice(0,2)),up=rows.filter(r=>r.v==="UPSIDE").slice(0,3).concat(rows.filter(r=>r.v==="STASH").slice(0,2),rows.filter(r=>r.v==="LOST").slice(0,2)),rest=rows.filter(r=>r.v==="WATCH"||r.v==="NO");
+  const cl=rows.filter(r=>r.v==="CLAIM").concat(rows.filter(r=>r.v==="RB12").slice(0,3),rows.filter(r=>r.v==="LEAD").slice(0,3),rows.filter(r=>r.v==="CUFF").slice(0,2),rows.filter(r=>r.v==="EARLY").slice(0,2)),up=rows.filter(r=>r.v==="UPSIDE").slice(0,3).concat(rows.filter(r=>r.v==="STASH").slice(0,2),rows.filter(r=>r.v==="LOST").slice(0,2)),rest=rows.filter(r=>r.v==="WATCH"||r.v==="NO");
   S.allWire=rows;S.wire=cl.concat(up,rest).slice(0,Math.max(7,cl.length+up.length));
 }
 function mkcPos(){try{const v=localStorage.getItem("mkcPanelPos");return v?JSON.parse(v):null;}catch(e){return null;}}
@@ -873,7 +915,7 @@ function mkcVerdictMap(){
 function mkcTagRows(){
   try{
     const map=mkcVerdictMap();if(!Object.keys(map).length)return;
-    const COL={CLAIM:"#2FE08A",RB12:"#FF6B9D",LEAD:"#C58BFF",UPSIDE:"#5BA8FF",STASH:"#4FD1B5",CUFF:"#F5D547",LOST:"#FF9A3D",WATCH:"#FFC247",NO:"#5A6478"};const LBL={RB12:"RB 12+",LOST:"LOST BID",CUFF:"BACKUP"};
+    const COL={CLAIM:"#2FE08A",RB12:"#FF6B9D",LEAD:"#C58BFF",UPSIDE:"#5BA8FF",STASH:"#4FD1B5",CUFF:"#F5D547",EARLY:"#8BE9FD",LOST:"#FF9A3D",WATCH:"#FFC247",NO:"#5A6478"};const LBL={RB12:"RB 12+",LOST:"LOST BID",CUFF:"BACKUP",EARLY:"EARLY WR"};
     const nodes=document.querySelectorAll("div,span,a");
     let budget=400;                       // cap tags per pass; rescan runs every 2s anyway
     for(const n of nodes){
@@ -893,6 +935,7 @@ function mkcTagRows(){
     }
   }catch(e){}
 }
+function fbText(r){return r.fb&&r.fb.length?'if you lose: '+r.fb.map((x,i)=>(i+2)+'. '+esc(x.n)+' $'+Math.min(RULES.BID_SPEC,r.bid)+' (+'+x.gain.toFixed(1)+')').join(', ')+'. Same drop on each claim.':'no backup worth +'+RULES.FB_EDGE.toFixed(0)+' this week';}
 function addsLine(){   // v11.2: add count does not buy points (2024-26: he made 90 adds vs 54 a rival, never started 55%)
   const my=S.myRoster;if(!my||!S.addCnt)return "";const mine=S.addCnt[my.roster_id]||0;const oth=(S.rosters||[]).filter(r=>r.roster_id!==my.roster_id).map(r=>S.addCnt[r.roster_id]||0);
   const avg=oth.length?oth.reduce((a,b)=>a+b,0)/oth.length:0;return '<div style="font-size:10px;color:'+(mine>avg*1.3?'#FFC247':'#5A6478')+'">adds: you '+mine+', league avg '+avg.toFixed(0)+'</div>';}
@@ -959,7 +1002,7 @@ function seasonRender(){
     kdHtml='<div style="padding:8px 12px;border-top:1px solid #1B2333"><div style="font-weight:800">DEF: '+act+'</div>'+mine+
       '<div style="font-size:10px;color:#5A6478">K: hold'+(K.kMode==="inverted"?" (inverted scoring, nothing predicts it)":"")+'</div></div>';}
   // ---- WAIVER BOARD ----
-  const COL={CLAIM:"#2FE08A",RB12:"#FF6B9D",LEAD:"#C58BFF",UPSIDE:"#5BA8FF",STASH:"#4FD1B5",CUFF:"#F5D547",LOST:"#FF9A3D",WATCH:"#FFC247",NO:"#5A6478"};const LBL={RB12:"RB 12+",LOST:"LOST BID",CUFF:"BACKUP"};
+  const COL={CLAIM:"#2FE08A",RB12:"#FF6B9D",LEAD:"#C58BFF",UPSIDE:"#5BA8FF",STASH:"#4FD1B5",CUFF:"#F5D547",EARLY:"#8BE9FD",LOST:"#FF9A3D",WATCH:"#FFC247",NO:"#5A6478"};const LBL={RB12:"RB 12+",LOST:"LOST BID",CUFF:"BACKUP",EARLY:"EARLY WR"};
   const chip=(v)=>'<span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;font-weight:800;color:#0F1420;background:'+COL[v]+'">'+(LBL[v]||v)+'</span>';
   const bidsAll=(S.bids||[]).map(b=>b.bid).filter(b=>b>0).sort((a,b)=>a-b);
   const med=bidsAll.length?bidsAll[Math.floor(bidsAll.length/2)]:null;const top=bidsAll.length?bidsAll[bidsAll.length-1]:null;
@@ -977,7 +1020,7 @@ function seasonRender(){
       wireHtml+='<div style="margin-top:5px">'+chip(r.v)+' <b>'+esc(r.n)+'</b>'+
         ' <span style="color:#8A94A8;font-size:10px">'+r.pos+' '+r.pts.toFixed(1)+(r.src==='V'?'<span style="color:#2FE08A">v</span>':'')+(r.next!=null?' &rarr; '+r.next.toFixed(1)+' next wk':(!r.inj&&(r.v==="LEAD"||r.v==="UPSIDE")?' &middot; bye next wk':''))+(r.inj?' &middot; '+r.inj:'')+'</span>'+
         (r.bid!=null?'<span style="float:right;color:#E8ECF4;font-size:11px">$'+r.bid+' <span style="color:#5A6478">max $'+r.bmax+'</span></span>':'')+
-        '<div style="font-size:10px;color:#5A6478;margin-left:2px">'+r.why+(r.irNote?' | '+r.irNote:'')+'</div></div>';
+        '<div style="font-size:10px;color:#5A6478;margin-left:2px">'+r.why+(r.irNote?' | '+r.irNote:'')+'</div>'+(r.fb?'<div style="font-size:10px;color:#8A94A8;margin-left:2px">'+fbText(r)+'</div>':'')+'</div>';
     });
     if(!S.wire.some(r=>r.v!=="NO"))wireHtml+='<div style="margin-top:4px;color:#2FE08A;font-size:11px">Nothing worth a claim this week.</div>';
     if(S.lockedAll)wireHtml+='<div style="margin-top:4px;color:#FFC247;font-size:11px">Your bench is locked until Week '+RULES.DRAFT_EVAL_WK+' (your hold rule). Claims can fire after that.</div>';
@@ -999,17 +1042,21 @@ function seasonRender(){
     (my.reserve||[]).forEach(p=>{const q=S.names[p]||{};if(!irOK(q.inj||""))todo.push(['#FF5C6A','IR not legal: '+esc(q.n||p)+' ('+esc(q.inj||'healthy')+'). Blocks adds.']);});
     const stt=my.starters||[];if(stt.some(p=>!p||p==="0"))todo.push(['#FF5C6A','Empty starting slot']);
     stt.forEach(p=>{const q=S.names[p];const o=S.proj[p];if(q&&(q.inj==="Out"||q.inj==="IR"||q.inj==="Sus")&&!(o&&o.locked))todo.push(['#FF5C6A','Starter out: '+esc(q.n)+' ('+q.inj+')']);});}
-  (S.allWire||[]).filter(r=>r.v==="RB12").slice(0,1).forEach(r=>{const dm=r.why.match(/drop [^,|]+/);todo.push([COL.RB12,'RB 12+: '+esc(r.n)+' $'+r.bid+(dm?', '+esc(dm[0].trim()):'')]);});
+  // v11.5: latest kickoffs belong in FLEX
+  slotMoves().forEach(m=>todo.push(['#5BA8FF','Slots: '+esc((S.names[m.toFlex]||{}).n||m.toFlex)+' to FLEX, '+esc((S.names[m.toSlot]||{}).n||m.toSlot)+' to '+m.pos+' (later kickoff in FLEX)']));
+  const fbShort=r=>r.fb&&r.fb.length?'. If lost: '+r.fb.map(x=>esc(x.n)).join(', then '):'';
+  (S.allWire||[]).filter(r=>r.v==="RB12").slice(0,1).forEach(r=>{const dm=r.why.match(/drop [^,|]+/);todo.push([COL.RB12,'RB 12+: '+esc(r.n)+' $'+r.bid+(dm?', '+esc(dm[0].trim()):'')+fbShort(r)]);});
+  (S.allWire||[]).filter(r=>r.v==="EARLY").slice(0,1).forEach(r=>{todo.push([COL.EARLY,'Early WR: '+esc(r.n)+' $0-'+r.bmax+(r.dropPid?', drop '+esc(S.proj[r.dropPid].n):'')]);});
   (S.allWire||[]).filter(r=>r.v==="CUFF").slice(0,2).forEach(r=>{todo.push([COL.CUFF,'Backup: '+esc(r.n)+' $'+r.bid+'-'+r.bmax+' ('+esc(r.why.split(" | ")[0])+')']);});
   if([4,5,6,0].includes(new Date().getDay()))todo.push(['#8A94A8','Rescan free RBs after practice news']);
   // v11.4: no defense call in a week with no game (playoff bye); defense bids stay at $0-1 through Week 14.
   if(S.matchup&&S.kd&&S.kd.ok&&(S.kd.verdict==="SWAP"||S.kd.verdict==="BYE")&&S.kd.best)todo.push(['#2FE08A','DEF: add '+esc(TEAM_NICK[S.kd.best.t])+(S.week<=RULES.DEF_CAP_THRU?' ($0-'+RULES.DEF_BID_CAP+')':'')+(S.kd.my?', drop '+esc(TEAM_NICK[S.kd.my]||S.kd.my):'')]);
-  (S.allWire||[]).filter(r=>(r.v==="CLAIM"||r.v==="LEAD")&&(!r.ros||r.ros.net>0)).slice(0,2).forEach(r=>{const dm=r.why.match(/drop [^,|]+/);todo.push([COL[r.v],(r.free?'Add ':(r.v==="CLAIM"?'Claim ':'Bid '))+esc(r.n)+(r.free?' free ($0-1)':' $'+r.bid)+(dm?', '+esc(dm[0].trim()):'')]);});
+  (S.allWire||[]).filter(r=>(r.v==="CLAIM"||r.v==="LEAD")&&(!r.ros||r.ros.net>0)).slice(0,2).forEach(r=>{const dm=r.why.match(/drop [^,|]+/);todo.push([COL[r.v],(r.free?'Add ':(r.v==="CLAIM"?'Claim ':'Bid '))+esc(r.n)+(r.free?' free ($0-1)':' $'+r.bid)+(dm?', '+esc(dm[0].trim()):'')+fbShort(r)]);});
   if(S.openSpot)todo.push(['#5BA8FF','Fill your open roster spot']);
   if(S.matchup&&S.matchup.myLeft>0)todo.push(['#8A94A8','Lineup: '+(S.matchup.margin>8?'ahead, safer player on coin flips':S.matchup.margin<-8?'behind, higher ceiling on coin flips':'close, higher projection')]);
   const doHtml='<div style="padding:8px 12px"><div style="color:#8A94A8;font-weight:800;font-size:10px;letter-spacing:1px">DO THIS WEEK</div>'+(todo.length?todo.map(t=>'<div style="margin-top:3px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+t[0]+';margin-right:6px"></span>'+t[1]+'</div>').join(''):'<div style="color:#2FE08A">Nothing. Hold.</div>')+'</div>';
   /*drag*/
-  el.innerHTML='<div style="padding:9px 12px;border-bottom:1px solid #1B2333;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800;letter-spacing:.5px">SEASON COACH <span style="color:#2FE08A">WK '+wk+'</span> <span style="color:#5A6478;font-size:10px">v11.4.2</span></span><span id="mkc-s-tog" style="cursor:pointer;color:#8A94A8">&#9662;</span></div>'+
+  el.innerHTML='<div style="padding:9px 12px;border-bottom:1px solid #1B2333;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800;letter-spacing:.5px">SEASON COACH <span style="color:#2FE08A">WK '+wk+'</span> <span style="color:#5A6478;font-size:10px">v11.5.0</span></span><span id="mkc-s-tog" style="cursor:pointer;color:#8A94A8">&#9662;</span></div>'+
   doHtml+
   '<div style="padding:6px 12px;font-size:11px;color:#8A94A8">FAAB <b style="color:#E8ECF4">$'+f.left+'</b> &middot; bid cap now <b style="color:#2FE08A">$'+f.cap+'</b> <span style="color:#5A6478">('+esc(f.label)+')</span>'+addsLine()+'</div>'+
   '<div style="padding:8px 12px;border-top:1px solid #1B2333"><div style="color:#8A94A8;font-weight:800;font-size:10px;letter-spacing:1px">DROP ORDER <span style="font-weight:400;color:#5A6478">(cheapest thru wk17, playoffs x8)</span></div>'+holds+

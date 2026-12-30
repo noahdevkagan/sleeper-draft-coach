@@ -131,3 +131,17 @@ Not changed: no age rule for running backs, no rule for rounds 6-9, no blending 
 - The "most touches" stash marker is removed: 73% in 2026, 25% in 2024, 19% in 2025.
 - Kept after validation: BACKUP tag (the next man was a free agent on Tuesday in 20 of 31 cases over three seasons and averaged 14.2 the next game), WR-needs-a-start (league-wide WR adds from Week 5 returned -0.6 a add against +2.3 for backs and +3.1 for tight ends; WR dollars $568 for -83), defense bids at $0-1 (76% of defense claims above $1 had no rival bid of $1 or more).
 - Honest size: in full-draft simulations the whole draft rule set beat plain ADP by 5 points of value a team (about 1%) and was ahead in 2 of 7 seasons. The draft gain is in not taking late receivers, about 6 a pick.
+
+## v11.5 (skill v15.1, Dec 30 2026): third-party season audit, verified
+
+An outside audit of the 2026 season was rebuilt from Sleeper's raw feeds (128 team scores and 2,172 player scores matched). These are the changes that survived the check. v11.5 also carries the two season rules of v11.4.3 (skill v15.0), a build that never reached this repo; they were rewritten from the written rules, so the code may differ from that zip.
+
+- **Slot order.** Among your starters at one position, the latest kickoff goes in FLEX. Shown in DO THIS WEEK only when a swap changes something. Same players, same points: it only widens who can cover a late scratch. Players who have kicked off never move.
+- **Ranked backup claims.** CLAIM, RB 12+ and LEAD rows list up to two backups, each worth 1+ to this week's lineup with the same drop. Sleeper cancels a claim whose drop is already gone, so claims that share a drop work as "if I lose, take the next one". Evidence: in 235 qualifying manager-weeks of 2024-26, one offer landed a player 40.4% of the time and three offers 75.7% against rivals with one, 65.4% against rivals with three. Scored gain rose from +2.5 to about +4. Limits: one-week test, ownership reset each week. In his 13 lost claims of 2026 the best leftover projected above his weakest starter only twice.
+- **Drop tie-break.** When two drops leave this week's lineup equal, the player with no role goes first (before: the lower projection, even if he had later starts).
+- **Defense bids $0-1 through Week 17** (was Week 14). 17 of 19 defense claims in Weeks 15-17 of 2024-26 had no second bid of $1 or more.
+- **BACKUP bids by status** (skill v15.0). Out or Doubtful $1-3. Questionable $0-1.
+- **EARLY WR tag** (skill v15.0, PROPOSED). Game weeks 2 to 4: a free WR with 10+ targets on 75%+ of snaps in Week 1, or 7+ a game on 75%+ through two or more games. $0-1 into a bench spot with no role. 9 of 36 reached starter level. Replaying Week 2 of 2026 flags Matthew Golden and nobody else.
+- **FAAB plan.** The reserve is $40 (was $50) and it is held for RB and TE role changes, so it no longer blocks them. The $15 cap covers Weeks 9-11 only; before, it also applied in Weeks 1-8.
+
+Checked and not adopted: the audit's $0 / $1 / $5 / $11 bid tiers (a $5 bid beat every offer in 22 of 73 contested RB/WR/TE claims, 2024-26), and its 12-2 redraft (plain Sleeper ADP against rivals who never react; without Chuba Hubbard the same drafted roster goes 6-8).
